@@ -1,0 +1,1225 @@
+{
+  "name": "shadcnui",
+  "type": "module",
+  "packageManager": "pnpm@8.10.0",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "lint": "eslint --quiet ./src",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@hookform/resolvers": "^3.9.0",
+    "@radix-ui/react-accordion": "^1.2.0",
+    "@radix-ui/react-alert-dialog": "^1.1.1",
+    "@radix-ui/react-aspect-ratio": "^1.1.0",
+    "@radix-ui/react-avatar": "^1.1.0",
+    "@radix-ui/react-checkbox": "^1.1.1",
+    "@radix-ui/react-collapsible": "^1.1.0",
+    "@radix-ui/react-context-menu": "^2.2.1",
+    "@radix-ui/react-dialog": "^1.1.2",
+    "@radix-ui/react-dropdown-menu": "^2.1.1",
+    "@radix-ui/react-hover-card": "^1.1.1",
+    "@radix-ui/react-label": "^2.1.0",
+    "@radix-ui/react-menubar": "^1.1.1",
+    "@radix-ui/react-navigation-menu": "^1.2.0",
+    "@radix-ui/react-popover": "^1.1.1",
+    "@radix-ui/react-progress": "^1.1.0",
+    "@radix-ui/react-radio-group": "^1.2.0",
+    "@radix-ui/react-scroll-area": "^1.1.0",
+    "@radix-ui/react-select": "^2.1.1",
+    "@radix-ui/react-separator": "^1.1.0",
+    "@radix-ui/react-slider": "^1.2.0",
+    "@radix-ui/react-slot": "^1.1.0",
+    "@radix-ui/react-switch": "^1.1.0",
+    "@radix-ui/react-tabs": "^1.1.0",
+    "@radix-ui/react-toast": "^1.2.1",
+    "@radix-ui/react-toggle": "^1.1.0",
+    "@radix-ui/react-toggle-group": "^1.1.0",
+    "@radix-ui/react-tooltip": "^1.1.4",
+    "@supabase/supabase-js": "^2.50.3",
+    "@tanstack/react-query": "^5.56.2",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "cmdk": "^1.0.0",
+    "date-fns": "^3.6.0",
+    "embla-carousel-react": "^8.3.0",
+    "framer-motion": "^11.18.2",
+    "input-otp": "^1.2.4",
+    "lucide-react": "^0.462.0",
+    "next-themes": "^0.4.6",
+    "prismjs": "^1.29.0",
+    "react": "^19.1.1",
+    "react-day-picker": "^9.9.0",
+    "react-dom": "^19.1.1",
+    "react-dropzone": "^14.2.3",
+    "react-error-boundary": "^4.0.12",
+    "react-hook-form": "^7.53.0",
+    "react-resizable-panels": "^2.1.3",
+    "react-router-dom": "^6.26.2",
+    "recharts": "^2.12.7",
+    "sonner": "^1.5.0",
+    "tailwind-merge": "^2.5.2",
+    "tailwindcss-animate": "^1.0.7",
+    "uuid": "^10.0.0",
+    "vaul": "^1.1.2",
+    "zod": "^3.23.8",
+    "zustand": "^4.5.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.9.0",
+    "@metagptx/vite-plugin-source-locator": "latest",
+    "@tailwindcss/aspect-ratio": "^0.4.2",
+    "@tailwindcss/typography": "^0.5.15",
+    "@types/node": "^22.5.5",
+    "@types/react": "^19.1.11",
+    "@types/react-dom": "^19.1.8",
+    "@vitejs/plugin-react-swc": "^3.5.0",
+    "autoprefixer": "^10.4.20",
+    "eslint": "^9.9.0",
+    "eslint-plugin-react-hooks": "^5.1.0-rc.0",
+    "eslint-plugin-react-refresh": "^0.4.9",
+    "globals": "^15.9.0",
+    "lovable-tagger": "^1.1.7",
+    "postcss": "^8.4.47",
+    "tailwindcss": "^3.4.11",
+    "typescript": "^5.5.3",
+    "typescript-eslint": "^8.0.1",
+    "vite": "^5.4.1"
+  }
+}
+{
+  "files": [],
+  "references": [
+    { "path": "./tsconfig.app.json" },
+    { "path": "./tsconfig.node.json" }
+  ],
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./src/*"]
+    },
+    "noImplicitAny": false,
+    "noUnusedParameters": false,
+    "skipLibCheck": true,
+    "allowJs": true,
+    "noUnusedLocals": false,
+    "strictNullChecks": false
+  }
+}
+
+import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react-swc";
+import path from "path";
+import { viteSourceLocator } from "@metagptx/vite-plugin-source-locator";
+
+// https://vitejs.dev/config/
+export default defineConfig(({ mode }) => ({
+  plugins: [
+    viteSourceLocator({
+      prefix: "mgx",
+    }),
+    react(),
+  ],
+  resolve: {
+    alias: {
+      "@": path.resolve(__dirname, "./src"),
+    },
+  },
+}));
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="https://public-frontend-cos.metadl.com/mgx/img/favicon.png" type="image/png">
+  <title>Campus Pathfinding Visualizer</title>
+  <meta name="description" content="Interactive Campus Pathfinding Visualizer" />
+  <meta name="author" content="MGX" />
+
+  <meta property="og:title" content="Campus Pathfinding Visualizer" />
+  <meta property="og:description" content="Interactive Campus Pathfinding Visualizer" />
+  <meta property="og:type" content="website" />
+
+</head>
+
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/main.tsx"></script>
+</body>
+
+</html>
+import { createRoot } from 'react-dom/client';
+import App from './App.tsx';
+import './index.css';
+
+createRoot(document.getElementById('root')!).render(<App />);
+
+import { Toaster } from '@/components/ui/sonner';
+import { TooltipProvider } from '@/components/ui/tooltip';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import Index from './pages/Index';
+import NotFound from './pages/NotFound';
+
+const queryClient = new QueryClient();
+
+const App = () => (
+  <QueryClientProvider client={queryClient}>
+    <TooltipProvider>
+      <Toaster />
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" element={<Index />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </BrowserRouter>
+    </TooltipProvider>
+  </QueryClientProvider>
+);
+
+export default App;
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+
+    --primary: 222.2 47.4% 11.2%;
+    --primary-foreground: 210 40% 98%;
+
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 222.2 84% 4.9%;
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+export interface Node {
+  id: number;
+  label: string;
+  x: number;
+  y: number;
+  type: 'gate' | 'library' | 'hostel' | 'park' | 'academic' | 'shop' | 'playground' | 'custom';
+  icon: string;
+}
+
+export interface Edge {
+  from: number;
+  to: number;
+  weight: number;
+}
+
+export interface PathResult {
+  path: number[];
+  distance: number;
+  executionTime: number;
+  nodesExplored: number;
+  visitedOrder: number[];
+}
+
+export type AlgorithmType = 'dijkstra' | 'astar' | 'bfs' | 'bellman-ford';
+
+export interface AlgorithmInfo {
+  name: string;
+  description: string;
+  badge: 'shortest' | 'fastest' | 'efficient' | 'handles-negative';
+}
+
+
+import { Node, Edge } from '@/types/graph';
+
+export const initialNodes: Node[] = [
+  { id: 1, label: 'Main Gate', x: 100, y: 350, type: 'gate', icon: '🚪' },
+  { id: 2, label: 'Academic Block A', x: 250, y: 250, type: 'academic', icon: '🏫' },
+  { id: 3, label: 'Library', x: 400, y: 180, type: 'library', icon: '📚' },
+  { id: 4, label: 'Boys Hostel', x: 550, y: 100, type: 'hostel', icon: '🏠' },
+  { id: 5, label: 'Girls Hostel', x: 550, y: 300, type: 'hostel', icon: '🏠' },
+  { id: 6, label: 'Tuck Shop', x: 400, y: 350, type: 'shop', icon: '🏪' },
+  { id: 7, label: 'Playground', x: 250, y: 450, type: 'playground', icon: '⚽' },
+  { id: 8, label: 'Park', x: 400, y: 500, type: 'park', icon: '🌳' },
+];
+
+export const initialEdges: Edge[] = [
+  { from: 1, to: 2, weight: 150 },
+  { from: 1, to: 7, weight: 300 },
+  { from: 2, to: 3, weight: 180 },
+  { from: 2, to: 7, weight: 250 },
+  { from: 3, to: 4, weight: 200 },
+  { from: 3, to: 5, weight: 220 },
+  { from: 3, to: 6, weight: 190 },
+  { from: 4, to: 5, weight: 200 },
+  { from: 5, to: 6, weight: 170 },
+  { from: 6, to: 7, weight: 150 },
+  { from: 6, to: 8, weight: 160 },
+  { from: 7, to: 8, weight: 160 },
+];
+import { Node, Edge, PathResult } from '@/types/graph';
+
+class PriorityQueue<T> {
+  private items: { element: T; priority: number }[] = [];
+
+  enqueue(element: T, priority: number) {
+    this.items.push({ element, priority });
+    this.items.sort((a, b) => a.priority - b.priority);
+  }
+
+  dequeue(): T | undefined {
+    return this.items.shift()?.element;
+  }
+
+  isEmpty(): boolean {
+    return this.items.length === 0;
+  }
+}
+
+function buildAdjacencyList(nodes: Node[], edges: Edge[]): Map<number, { node: number; weight: number }[]> {
+  const adj = new Map<number, { node: number; weight: number }[]>();
+  
+  nodes.forEach(node => adj.set(node.id, []));
+  
+  edges.forEach(edge => {
+    adj.get(edge.from)?.push({ node: edge.to, weight: edge.weight });
+    adj.get(edge.to)?.push({ node: edge.from, weight: edge.weight });
+  });
+  
+  return adj;
+}
+
+function reconstructPath(cameFrom: Map<number, number>, current: number): number[] {
+  const path = [current];
+  while (cameFrom.has(current)) {
+    current = cameFrom.get(current)!;
+    path.unshift(current);
+  }
+  return path;
+}
+
+function heuristic(node1: Node, node2: Node): number {
+  return Math.sqrt(Math.pow(node1.x - node2.x, 2) + Math.pow(node1.y - node2.y, 2));
+}
+
+export function dijkstra(nodes: Node[], edges: Edge[], start: number, end: number): PathResult {
+  const startTime = performance.now();
+  const adj = buildAdjacencyList(nodes, edges);
+  const distances = new Map<number, number>();
+  const cameFrom = new Map<number, number>();
+  const visited = new Set<number>();
+  const visitedOrder: number[] = [];
+  const pq = new PriorityQueue<number>();
+
+  nodes.forEach(node => distances.set(node.id, Infinity));
+  distances.set(start, 0);
+  pq.enqueue(start, 0);
+
+  while (!pq.isEmpty()) {
+    const current = pq.dequeue()!;
+    
+    if (visited.has(current)) continue;
+    visited.add(current);
+    visitedOrder.push(current);
+
+    if (current === end) break;
+
+    const neighbors = adj.get(current) || [];
+    for (const { node: neighbor, weight } of neighbors) {
+      if (visited.has(neighbor)) continue;
+
+      const newDist = distances.get(current)! + weight;
+      if (newDist < distances.get(neighbor)!) {
+        distances.set(neighbor, newDist);
+        cameFrom.set(neighbor, current);
+        pq.enqueue(neighbor, newDist);
+      }
+    }
+  }
+
+  const executionTime = performance.now() - startTime;
+  const path = reconstructPath(cameFrom, end);
+  
+  return {
+    path,
+    distance: distances.get(end) || Infinity,
+    executionTime,
+    nodesExplored: visitedOrder.length,
+    visitedOrder,
+  };
+}
+
+export function aStar(nodes: Node[], edges: Edge[], start: number, end: number): PathResult {
+  const startTime = performance.now();
+  const adj = buildAdjacencyList(nodes, edges);
+  const gScore = new Map<number, number>();
+  const fScore = new Map<number, number>();
+  const cameFrom = new Map<number, number>();
+  const visited = new Set<number>();
+  const visitedOrder: number[] = [];
+  const pq = new PriorityQueue<number>();
+
+  const startNode = nodes.find(n => n.id === start)!;
+  const endNode = nodes.find(n => n.id === end)!;
+
+  nodes.forEach(node => {
+    gScore.set(node.id, Infinity);
+    fScore.set(node.id, Infinity);
+  });
+  
+  gScore.set(start, 0);
+  fScore.set(start, heuristic(startNode, endNode));
+  pq.enqueue(start, fScore.get(start)!);
+
+  while (!pq.isEmpty()) {
+    const current = pq.dequeue()!;
+    
+    if (visited.has(current)) continue;
+    visited.add(current);
+    visitedOrder.push(current);
+
+    if (current === end) break;
+
+    const neighbors = adj.get(current) || [];
+    for (const { node: neighbor, weight } of neighbors) {
+      if (visited.has(neighbor)) continue;
+
+      const tentativeGScore = gScore.get(current)! + weight;
+      if (tentativeGScore < gScore.get(neighbor)!) {
+        cameFrom.set(neighbor, current);
+        gScore.set(neighbor, tentativeGScore);
+        const neighborNode = nodes.find(n => n.id === neighbor)!;
+        fScore.set(neighbor, tentativeGScore + heuristic(neighborNode, endNode));
+        pq.enqueue(neighbor, fScore.get(neighbor)!);
+      }
+    }
+  }
+
+  const executionTime = performance.now() - startTime;
+  const path = reconstructPath(cameFrom, end);
+  
+  return {
+    path,
+    distance: gScore.get(end) || Infinity,
+    executionTime,
+    nodesExplored: visitedOrder.length,
+    visitedOrder,
+  };
+}
+
+export function bfs(nodes: Node[], edges: Edge[], start: number, end: number): PathResult {
+  const startTime = performance.now();
+  const adj = buildAdjacencyList(nodes, edges);
+  const visited = new Set<number>();
+  const cameFrom = new Map<number, number>();
+  const distances = new Map<number, number>();
+  const queue: number[] = [start];
+  const visitedOrder: number[] = [];
+
+  visited.add(start);
+  distances.set(start, 0);
+
+  while (queue.length > 0) {
+    const current = queue.shift()!;
+    visitedOrder.push(current);
+
+    if (current === end) break;
+
+    const neighbors = adj.get(current) || [];
+    for (const { node: neighbor, weight } of neighbors) {
+      if (!visited.has(neighbor)) {
+        visited.add(neighbor);
+        cameFrom.set(neighbor, current);
+        distances.set(neighbor, (distances.get(current) || 0) + weight);
+        queue.push(neighbor);
+      }
+    }
+  }
+
+  const executionTime = performance.now() - startTime;
+  const path = reconstructPath(cameFrom, end);
+  
+  return {
+    path,
+    distance: distances.get(end) || Infinity,
+    executionTime,
+    nodesExplored: visitedOrder.length,
+    visitedOrder,
+  };
+}
+
+export function bellmanFord(nodes: Node[], edges: Edge[], start: number, end: number): PathResult {
+  const startTime = performance.now();
+  const distances = new Map<number, number>();
+  const cameFrom = new Map<number, number>();
+  const visitedOrder: number[] = [];
+
+  nodes.forEach(node => distances.set(node.id, Infinity));
+  distances.set(start, 0);
+
+  // Relax edges V-1 times
+  for (let i = 0; i < nodes.length - 1; i++) {
+    edges.forEach(edge => {
+      // Bidirectional edges
+      [
+        { from: edge.from, to: edge.to, weight: edge.weight },
+        { from: edge.to, to: edge.from, weight: edge.weight }
+      ].forEach(({ from, to, weight }) => {
+        const distFrom = distances.get(from)!;
+        const distTo = distances.get(to)!;
+        
+        if (distFrom !== Infinity && distFrom + weight < distTo) {
+          distances.set(to, distFrom + weight);
+          cameFrom.set(to, from);
+          if (!visitedOrder.includes(to)) {
+            visitedOrder.push(to);
+          }
+        }
+      });
+    });
+  }
+
+  const executionTime = performance.now() - startTime;
+  const path = reconstructPath(cameFrom, end);
+  
+  return {
+    path,
+    distance: distances.get(end) || Infinity,
+    executionTime,
+    nodesExplored: visitedOrder.length,
+    visitedOrder,
+  };
+}
+import { clsx, type ClassValue } from 'clsx';
+import { twMerge } from 'tailwind-merge';
+
+export function cn(...inputs: ClassValue[]) {
+  return twMerge(clsx(inputs));
+}
+import { Node, Edge } from '@/types/graph';
+import { motion } from 'framer-motion';
+
+interface CampusMapProps {
+  nodes: Node[];
+  edges: Edge[];
+  startNode: number | null;
+  endNode: number | null;
+  activePath: number[];
+  visitedNodes: number[];
+  onNodeClick: (nodeId: number) => void;
+  isAnimating: boolean;
+}
+
+export default function CampusMap({
+  nodes,
+  edges,
+  startNode,
+  endNode,
+  activePath,
+  visitedNodes,
+  onNodeClick,
+  isAnimating,
+}: CampusMapProps) {
+  const isNodeInPath = (nodeId: number) => activePath.includes(nodeId);
+  const isNodeVisited = (nodeId: number) => visitedNodes.includes(nodeId);
+
+  return (
+    <div className="w-full h-full bg-gradient-to-br from-green-50 to-emerald-100 rounded-2xl shadow-xl p-8 relative overflow-hidden">
+      <svg width="100%" height="100%" viewBox="0 0 700 600" className="drop-shadow-lg">
+        <defs>
+          <filter id="glow">
+            <feGaussianBlur stdDeviation="3" result="coloredBlur" />
+            <feMerge>
+              <feMergeNode in="coloredBlur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
+
+        {/* Render Edges */}
+        {edges.map((edge, idx) => {
+          const fromNode = nodes.find(n => n.id === edge.from);
+          const toNode = nodes.find(n => n.id === edge.to);
+          if (!fromNode || !toNode) return null;
+
+          const isInActivePath = 
+            activePath.includes(edge.from) && 
+            activePath.includes(edge.to) &&
+            Math.abs(activePath.indexOf(edge.from) - activePath.indexOf(edge.to)) === 1;
+
+          const midX = (fromNode.x + toNode.x) / 2;
+          const midY = (fromNode.y + toNode.y) / 2;
+
+          return (
+            <g key={`edge-${idx}`}>
+              <motion.line
+                x1={fromNode.x}
+                y1={fromNode.y}
+                x2={toNode.x}
+                y2={toNode.y}
+                stroke={isInActivePath ? '#10b981' : '#94a3b8'}
+                strokeWidth={isInActivePath ? 6 : 3}
+                strokeLinecap="round"
+                initial={{ pathLength: 0 }}
+                animate={{ 
+                  pathLength: 1,
+                  stroke: isInActivePath ? '#10b981' : '#94a3b8',
+                  strokeWidth: isInActivePath ? 6 : 3,
+                }}
+                transition={{ duration: 0.5, delay: isInActivePath ? 0.3 : 0 }}
+                filter={isInActivePath ? 'url(#glow)' : undefined}
+              />
+              <text
+                x={midX}
+                y={midY - 5}
+                fill="#64748b"
+                fontSize="14"
+                fontWeight="600"
+                textAnchor="middle"
+                className="pointer-events-none"
+              >
+                {edge.weight}m
+              </text>
+            </g>
+          );
+        })}
+
+        {/* Render Nodes */}
+        {nodes.map(node => {
+          const isStart = node.id === startNode;
+          const isEnd = node.id === endNode;
+          const inPath = isNodeInPath(node.id);
+          const visited = isNodeVisited(node.id);
+
+          let fillColor = '#ffffff';
+          let strokeColor = '#cbd5e1';
+          
+          if (isStart) {
+            fillColor = '#10b981';
+            strokeColor = '#059669';
+          } else if (isEnd) {
+            fillColor = '#ef4444';
+            strokeColor = '#dc2626';
+          } else if (inPath) {
+            fillColor = '#34d399';
+            strokeColor = '#10b981';
+          } else if (visited && isAnimating) {
+            fillColor = '#fbbf24';
+            strokeColor = '#f59e0b';
+          }
+
+          return (
+            <g
+              key={`node-${node.id}`}
+              onClick={() => onNodeClick(node.id)}
+              className="cursor-pointer"
+            >
+              <motion.circle
+                cx={node.x}
+                cy={node.y}
+                r={25}
+                fill={fillColor}
+                stroke={strokeColor}
+                strokeWidth={3}
+                initial={{ scale: 0 }}
+                animate={{ scale: 1 }}
+                whileHover={{ scale: 1.15 }}
+                whileTap={{ scale: 0.95 }}
+                transition={{ type: 'spring', stiffness: 300 }}
+                filter={inPath || isStart || isEnd ? 'url(#glow)' : undefined}
+              />
+              <text
+                x={node.x}
+                y={node.y + 5}
+                fill={isStart || isEnd ? '#ffffff' : '#1e293b'}
+                fontSize="20"
+                textAnchor="middle"
+                className="pointer-events-none select-none"
+              >
+                {node.icon}
+              </text>
+              <motion.circle
+                cx={node.x}
+                cy={node.y - 35}
+                r={12}
+                fill="#1e293b"
+                initial={{ scale: 0 }}
+                animate={{ scale: 1 }}
+                transition={{ delay: 0.2 }}
+              />
+              <text
+                x={node.x}
+                y={node.y - 31}
+                fill="#ffffff"
+                fontSize="12"
+                fontWeight="bold"
+                textAnchor="middle"
+                className="pointer-events-none select-none"
+              >
+                {node.id}
+              </text>
+              <text
+                x={node.x}
+                y={node.y + 50}
+                fill="#475569"
+                fontSize="13"
+                fontWeight="600"
+                textAnchor="middle"
+                className="pointer-events-none select-none"
+              >
+                {node.label}
+              </text>
+            </g>
+          );
+        })}
+      </svg>
+
+      {/* Legend */}
+      <div className="absolute top-6 left-6 bg-white/90 backdrop-blur-sm rounded-xl p-4 shadow-lg border border-gray-200">
+        <h3 className="text-sm font-bold text-gray-800 mb-3 flex items-center gap-2">
+          🎯 Select Locations:
+        </h3>
+        <div className="space-y-2 text-sm">
+          <div className="flex items-center gap-2">
+            <div className="w-4 h-4 rounded-full bg-emerald-500 border-2 border-emerald-600"></div>
+            <span className="text-gray-700">Start: Node {startNode || '-'}</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <div className="w-4 h-4 rounded-full bg-red-500 border-2 border-red-600"></div>
+            <span className="text-gray-700">End: Node {endNode || '-'}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import { AlgorithmType } from '@/types/graph';
+import { Play, BarChart3, RotateCcw } from 'lucide-react';
+
+interface AlgorithmControlsProps {
+  selectedAlgorithm: AlgorithmType;
+  onAlgorithmSelect: (algo: AlgorithmType) => void;
+  onRun: () => void;
+  onCompareAll: () => void;
+  onReset: () => void;
+  isRunning: boolean;
+  canRun: boolean;
+}
+
+const algorithms: { type: AlgorithmType; name: string; description: string; badge: string }[] = [
+  { type: 'dijkstra', name: 'Dijkstra', description: 'Optimal for weighted graphs', badge: 'Shortest' },
+  { type: 'astar', name: 'A*', description: 'Uses heuristic for faster search', badge: 'Fastest' },
+  { type: 'bellman-ford', name: 'Bellman-Ford', description: 'Handles negative weights', badge: 'Robust' },
+  { type: 'bfs', name: 'BFS', description: 'Unweighted shortest path', badge: 'Simple' },
+];
+
+export default function AlgorithmControls({
+  selectedAlgorithm,
+  onAlgorithmSelect,
+  onRun,
+  onCompareAll,
+  onReset,
+  isRunning,
+  canRun,
+}: AlgorithmControlsProps) {
+  return (
+    <Card className="h-full shadow-xl border-2">
+      <CardHeader className="pb-4">
+        <CardTitle className="text-2xl font-bold">Algorithm Controls</CardTitle>
+      </CardHeader>
+      <CardContent className="space-y-6">
+        <div>
+          <h3 className="text-sm font-semibold text-gray-700 mb-3">Select Algorithm:</h3>
+          <div className="grid grid-cols-2 gap-3">
+            {algorithms.map(algo => (
+              <button
+                key={algo.type}
+                onClick={() => onAlgorithmSelect(algo.type)}
+                disabled={isRunning}
+                className={`p-4 rounded-xl border-2 transition-all text-left ${
+                  selectedAlgorithm === algo.type
+                    ? 'bg-slate-900 border-slate-900 text-white shadow-lg scale-105'
+                    : 'bg-white border-gray-200 hover:border-slate-400 hover:shadow-md'
+                }`}
+              >
+                <div className="font-bold text-base mb-1">{algo.name}</div>
+                <div className={`text-xs mb-2 ${selectedAlgorithm === algo.type ? 'text-gray-300' : 'text-gray-600'}`}>
+                  {algo.description}
+                </div>
+                <Badge 
+                  variant={selectedAlgorithm === algo.type ? 'secondary' : 'outline'}
+                  className="text-xs"
+                >
+                  {algo.badge}
+                </Badge>
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="space-y-3">
+          <Button
+            onClick={onRun}
+            disabled={!canRun || isRunning}
+            className="w-full h-14 text-lg font-semibold bg-slate-900 hover:bg-slate-800 transition-all"
+            size="lg"
+          >
+            <Play className="mr-2 h-5 w-5" />
+            Run {algorithms.find(a => a.type === selectedAlgorithm)?.name}
+          </Button>
+
+          <Button
+            onClick={onCompareAll}
+            disabled={!canRun || isRunning}
+            variant="outline"
+            className="w-full h-12 text-base font-semibold border-2 hover:bg-slate-50"
+            size="lg"
+          >
+            <BarChart3 className="mr-2 h-5 w-5" />
+            Compare All Algorithms
+          </Button>
+
+          <Button
+            onClick={onReset}
+            variant="outline"
+            className="w-full h-12 text-base font-semibold"
+            size="lg"
+          >
+            <RotateCcw className="mr-2 h-5 w-5" />
+            Reset
+          </Button>
+        </div>
+
+        <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 mt-6">
+          <p className="text-sm text-blue-900 font-medium">
+            💡 <strong>Tip:</strong> Click on nodes to set start (green) and end (red) points, then run an algorithm to find the shortest path!
+          </p>
+        </div>
+      </CardContent>
+    </Card>
+  );
+}
+
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import { PathResult, AlgorithmType } from '@/types/graph';
+import { TrendingUp, Clock, MapPin } from 'lucide-react';
+import { motion } from 'framer-motion';
+
+interface PerformanceAnalysisProps {
+  results: Map<AlgorithmType, PathResult>;
+}
+
+const algorithmNames: Record<AlgorithmType, string> = {
+  dijkstra: 'Dijkstra',
+  astar: 'A*',
+  bfs: 'BFS',
+  'bellman-ford': 'Bellman-Ford',
+};
+
+const algorithmColors: Record<AlgorithmType, string> = {
+  dijkstra: 'from-pink-500 to-rose-500',
+  astar: 'from-purple-500 to-indigo-500',
+  bfs: 'from-blue-500 to-cyan-500',
+  'bellman-ford': 'from-amber-500 to-orange-500',
+};
+
+export default function PerformanceAnalysis({ results }: PerformanceAnalysisProps) {
+  if (results.size === 0) {
+    return (
+      <Card className="shadow-xl border-2">
+        <CardHeader>
+          <CardTitle className="text-2xl font-bold flex items-center gap-2">
+            <TrendingUp className="h-6 w-6" />
+            Algorithm Performance Analysis
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <p className="text-gray-500 text-center py-8">
+            Run an algorithm to see performance metrics here
+          </p>
+        </CardContent>
+      </Card>
+    );
+  }
+
+  const resultsArray = Array.from(results.entries());
+  const shortestDistance = Math.min(...resultsArray.map(([, r]) => r.distance));
+  const fastestTime = Math.min(...resultsArray.map(([, r]) => r.executionTime));
+  const mostEfficient = Math.min(...resultsArray.map(([, r]) => r.nodesExplored));
+
+  return (
+    <Card className="shadow-xl border-2">
+      <CardHeader>
+        <CardTitle className="text-2xl font-bold flex items-center gap-2">
+          <TrendingUp className="h-6 w-6" />
+          Algorithm Performance Analysis
+        </CardTitle>
+      </CardHeader>
+      <CardContent className="space-y-4">
+        {resultsArray.map(([algo, result], index) => (
+          <motion.div
+            key={algo}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: index * 0.1 }}
+            className={`bg-gradient-to-r ${algorithmColors[algo]} p-6 rounded-xl text-white shadow-lg`}
+          >
+            <div className="flex items-center justify-between mb-4">
+              <h3 className="text-xl font-bold flex items-center gap-2">
+                {algorithmNames[algo]}
+              </h3>
+              <div className="flex gap-2">
+                {result.distance === shortestDistance && (
+                  <Badge className="bg-white/20 text-white border-white/30">✨ Shortest</Badge>
+                )}
+                {result.executionTime === fastestTime && (
+                  <Badge className="bg-white/20 text-white border-white/30">⚡ Fastest</Badge>
+                )}
+                {result.nodesExplored === mostEfficient && (
+                  <Badge className="bg-white/20 text-white border-white/30">🎯 Efficient</Badge>
+                )}
+              </div>
+            </div>
+
+            <div className="grid grid-cols-3 gap-4">
+              <div className="bg-white/10 backdrop-blur-sm rounded-lg p-3">
+                <div className="flex items-center gap-2 mb-1">
+                  <MapPin className="h-4 w-4" />
+                  <span className="text-xs font-semibold opacity-90">Path Distance</span>
+                </div>
+                <div className="text-2xl font-bold">{result.distance}m</div>
+                <div className="h-2 bg-white/20 rounded-full mt-2 overflow-hidden">
+                  <motion.div
+                    className="h-full bg-white"
+                    initial={{ width: 0 }}
+                    animate={{ width: `${(result.distance / 1000) * 100}%` }}
+                    transition={{ duration: 1, delay: 0.5 }}
+                  />
+                </div>
+              </div>
+
+              <div className="bg-white/10 backdrop-blur-sm rounded-lg p-3">
+                <div className="flex items-center gap-2 mb-1">
+                  <Clock className="h-4 w-4" />
+                  <span className="text-xs font-semibold opacity-90">Execution Time</span>
+                </div>
+                <div className="text-2xl font-bold">{result.executionTime.toFixed(3)}ms</div>
+                <div className="h-2 bg-white/20 rounded-full mt-2 overflow-hidden">
+                  <motion.div
+                    className="h-full bg-white"
+                    initial={{ width: 0 }}
+                    animate={{ width: `${Math.min((result.executionTime / 5) * 100, 100)}%` }}
+                    transition={{ duration: 1, delay: 0.5 }}
+                  />
+                </div>
+              </div>
+
+              <div className="bg-white/10 backdrop-blur-sm rounded-lg p-3">
+                <div className="flex items-center gap-2 mb-1">
+                  <TrendingUp className="h-4 w-4" />
+                  <span className="text-xs font-semibold opacity-90">Nodes Explored</span>
+                </div>
+                <div className="text-2xl font-bold">{result.nodesExplored} nodes</div>
+                <div className="h-2 bg-white/20 rounded-full mt-2 overflow-hidden">
+                  <motion.div
+                    className="h-full bg-white"
+                    initial={{ width: 0 }}
+                    animate={{ width: `${(result.nodesExplored / 10) * 100}%` }}
+                    transition={{ duration: 1, delay: 0.5 }}
+                  />
+                </div>
+              </div>
+            </div>
+          </motion.div>
+        ))}
+      </CardContent>
+    </Card>
+  );
+}
+import { useState, useCallback } from 'react';
+import CampusMap from '@/components/CampusMap';
+import AlgorithmControls from '@/components/AlgorithmControls';
+import PerformanceAnalysis from '@/components/PerformanceAnalysis';
+import { initialNodes, initialEdges } from '@/lib/campusData';
+import { dijkstra, aStar, bfs, bellmanFord } from '@/lib/pathfinding';
+import { AlgorithmType, PathResult } from '@/types/graph';
+import { toast } from 'sonner';
+
+export default function Index() {
+  const [startNode, setStartNode] = useState<number | null>(null);
+  const [endNode, setEndNode] = useState<number | null>(null);
+  const [selectedAlgorithm, setSelectedAlgorithm] = useState<AlgorithmType>('dijkstra');
+  const [activePath, setActivePath] = useState<number[]>([]);
+  const [visitedNodes, setVisitedNodes] = useState<number[]>([]);
+  const [results, setResults] = useState<Map<AlgorithmType, PathResult>>(new Map());
+  const [isAnimating, setIsAnimating] = useState(false);
+
+  const handleNodeClick = useCallback((nodeId: number) => {
+    if (isAnimating) return;
+
+    if (startNode === null) {
+      setStartNode(nodeId);
+      toast.success(`Start node set to Node ${nodeId}`);
+    } else if (endNode === null && nodeId !== startNode) {
+      setEndNode(nodeId);
+      toast.success(`End node set to Node ${nodeId}`);
+    } else {
+      setStartNode(nodeId);
+      setEndNode(null);
+      setActivePath([]);
+      setVisitedNodes([]);
+      setResults(new Map());
+      toast.info(`Start node reset to Node ${nodeId}`);
+    }
+  }, [startNode, endNode, isAnimating]);
+
+  const runAlgorithm = useCallback((algo: AlgorithmType) => {
+    if (startNode === null || endNode === null) {
+      toast.error('Please select both start and end nodes');
+      return null;
+    }
+
+    const algorithmFunctions = {
+      dijkstra,
+      astar: aStar,
+      bfs,
+      'bellman-ford': bellmanFord,
+    };
+
+    const result = algorithmFunctions[algo](initialNodes, initialEdges, startNode, endNode);
+    return result;
+  }, [startNode, endNode]);
+
+  const handleRun = useCallback(async () => {
+    const result = runAlgorithm(selectedAlgorithm);
+    if (!result) return;
+
+    setIsAnimating(true);
+    setVisitedNodes([]);
+    setActivePath([]);
+
+    // Animate visited nodes
+    for (let i = 0; i < result.visitedOrder.length; i++) {
+      await new Promise(resolve => setTimeout(resolve, 200));
+      setVisitedNodes(prev => [...prev, result.visitedOrder[i]]);
+    }
+
+    // Show final path
+    await new Promise(resolve => setTimeout(resolve, 300));
+    setActivePath(result.path);
+    setResults(new Map([[selectedAlgorithm, result]]));
+    setIsAnimating(false);
+
+    toast.success(`Path found! Distance: ${result.distance}m`);
+  }, [selectedAlgorithm, runAlgorithm]);
+
+  const handleCompareAll = useCallback(async () => {
+    if (startNode === null || endNode === null) {
+      toast.error('Please select both start and end nodes');
+      return;
+    }
+
+    setIsAnimating(true);
+    const allResults = new Map<AlgorithmType, PathResult>();
+    const algorithms: AlgorithmType[] = ['dijkstra', 'astar', 'bfs', 'bellman-ford'];
+
+    for (const algo of algorithms) {
+      const result = runAlgorithm(algo);
+      if (result) {
+        allResults.set(algo, result);
+      }
+      await new Promise(resolve => setTimeout(resolve, 300));
+    }
+
+    // Show the path from the first algorithm
+    const firstResult = allResults.get('dijkstra');
+    if (firstResult) {
+      setActivePath(firstResult.path);
+      setVisitedNodes(firstResult.visitedOrder);
+    }
+
+    setResults(allResults);
+    setIsAnimating(false);
+    toast.success('All algorithms compared!');
+  }, [startNode, endNode, runAlgorithm]);
+
+  const handleReset = useCallback(() => {
+    setStartNode(null);
+    setEndNode(null);
+    setActivePath([]);
+    setVisitedNodes([]);
+    setResults(new Map());
+    setIsAnimating(false);
+    toast.info('Reset complete');
+  }, []);
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50 p-6">
+      <div className="max-w-[1800px] mx-auto space-y-6">
+        {/* Header */}
+        <div className="text-center space-y-2 py-4">
+          <h1 className="text-5xl font-bold bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 bg-clip-text text-transparent">
+            Campus Pathfinding Visualizer
+          </h1>
+          <p className="text-lg text-gray-600">
+            Explore shortest path algorithms with interactive visualization
+          </p>
+        </div>
+
+        {/* Main Content */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          {/* Map - Takes 2 columns */}
+          <div className="lg:col-span-2 h-[600px]">
+            <CampusMap
+              nodes={initialNodes}
+              edges={initialEdges}
+              startNode={startNode}
+              endNode={endNode}
+              activePath={activePath}
+              visitedNodes={visitedNodes}
+              onNodeClick={handleNodeClick}
+              isAnimating={isAnimating}
+            />
+          </div>
+
+          {/* Controls - Takes 1 column */}
+          <div className="h-[600px]">
+            <AlgorithmControls
+              selectedAlgorithm={selectedAlgorithm}
+              onAlgorithmSelect={setSelectedAlgorithm}
+              onRun={handleRun}
+              onCompareAll={handleCompareAll}
+              onReset={handleReset}
+              isRunning={isAnimating}
+              canRun={startNode !== null && endNode !== null}
+            />
+          </div>
+        </div>
+
+        {/* Performance Analysis */}
+        <PerformanceAnalysis results={results} />
+      </div>
+    </div>
+  );
+}
+
+{
+  "$schema": "https://ui.shadcn.com/schema.json",
+  "style": "default",
+  "rsc": false,
+  "tsx": true,
+  "tailwind": {
+    "config": "tailwind.config.ts",
+    "css": "src/index.css",
+    "baseColor": "slate",
+    "cssVariables": true,
+    "prefix": ""
+  },
+  "aliases": {
+    "components": "@/components",
+    "utils": "@/lib/utils",
+    "ui": "@/components/ui",
+    "lib": "@/lib",
+    "hooks": "@/hooks"
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
